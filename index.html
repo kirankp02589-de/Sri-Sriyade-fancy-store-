@@ -18,11 +18,83 @@ main{max-width:1240px;margin:auto;padding:0 5%}.catalog{padding:78px 0 45px}.sec
 @media(max-width:360px){.products-grid{grid-template-columns:1fr}.product-image{height:190px}.hero h2{font-size:39px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 .about{margin:65px 0;background:#e9eee7;border-radius:14px;padding:48px;display:block}.about-intro{max-width:760px}.about h2{max-width:650px}.about p{font-size:13px;color:#5f6c64;line-height:1.9}.trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}.trust-card{background:#fff;border:1px solid #dfe6dc;border-radius:10px;padding:20px}.trust-number{font:800 30px 'Manrope',sans-serif;color:var(--green);letter-spacing:-1px}.trust-card h3{font:800 13px 'Manrope',sans-serif;color:var(--green);margin:10px 0 7px}.trust-card p{font-size:12px;line-height:1.75;margin:0;color:#68756e}.policy-note{margin-top:17px;padding:17px 19px;background:#fff8f3;border-left:3px solid var(--accent);border-radius:7px;color:#655044;font-size:12px;line-height:1.8}.contact-numbers{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.contact-numbers a{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;background:var(--green);color:#fff;border-radius:7px;font-size:12px;font-weight:700}.contact-numbers a:hover{background:var(--green2)}@media(max-width:650px){.about{padding:25px;margin:42px 0}.trust-grid{grid-template-columns:1fr;gap:10px}.trust-card{padding:17px}.trust-number{font-size:27px}}
+
+/* Flowing, rounded storefront finish */
+body{background:#f8f8f3}
+.site-header{background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:0;box-shadow:0 8px 30px rgba(22,57,42,.045)}
+.nav{padding-top:19px;padding-bottom:19px}
+.brand{font-size:19px;letter-spacing:-.8px}
+.navlinks a{padding:9px 0}
+.nav-toggle{border:0;border-radius:999px;padding:11px 17px;background:#eef3ed}
+.hero{min-height:650px;margin:0 0 8px;border-radius:0 0 76px 76px;isolation:isolate}
+.hero:before{background:linear-gradient(100deg,rgba(9,45,33,.94) 0%,rgba(13,57,41,.78) 48%,rgba(11,44,34,.3) 100%),url('https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=2000&q=90') center/cover}
+.hero:after{width:500px;height:500px;right:7%;border:1px solid rgba(255,255,255,.2);box-shadow:0 0 0 42px rgba(255,255,255,.045),0 0 0 84px rgba(255,255,255,.025)}
+.hero-inner{max-width:1240px;padding-top:105px;padding-bottom:112px}
+.hero .kicker{color:#f4b18f;font-size:11px;letter-spacing:3.2px}
+.hero h2{font-size:clamp(48px,7vw,88px);max-width:850px;letter-spacing:-4px;line-height:1.02;margin:22px 0}
+.hero p{max-width:570px;font-size:16px;color:#e6eee8}
+.gold-btn{border-radius:999px;min-height:54px;padding:0 29px;box-shadow:0 9px 25px rgba(0,0,0,.12)}
+main{max-width:1320px;padding-left:5.5%;padding-right:5.5%}
+.catalog{padding-top:82px}
+.section-head h2,.about h2,.enquiry h2{letter-spacing:-1.8px}
+.search-wrap input{border:0;border-radius:999px;background:#fff;box-shadow:0 8px 28px rgba(25,57,40,.06);height:58px;padding-left:55px}
+.search-wrap input:focus{box-shadow:0 0 0 2px #23664d30,0 8px 28px rgba(25,57,40,.06)}
+.category-row{gap:11px;padding-bottom:19px}
+.category-chip{border:0;border-radius:999px;min-height:43px;padding:0 20px;box-shadow:0 4px 15px rgba(25,57,40,.045)}
+.category-chip.active{box-shadow:0 7px 18px rgba(23,76,59,.18)}
+.products-grid{gap:22px}
+.product-card{border:0;border-radius:24px;background:#fff;box-shadow:0 8px 26px rgba(26,53,39,.055);overflow:hidden}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(26,53,39,.11)}
+.product-image{height:225px;background:#edf1e9}
+.product-image img{border-radius:0}
+.product-info{padding:19px 20px 22px}
+.product-info h4{font-size:16px}
+.product-info p{font-size:12px}
+.no-results{border:0;border-radius:24px;background:#fff;box-shadow:0 8px 26px rgba(26,53,39,.05)}
+.about{background:transparent;border-radius:0;padding:58px 0;margin:50px 0;position:relative}
+.about:before{content:"";position:absolute;left:-10vw;right:-10vw;top:0;bottom:0;background:#edf2eb;border-radius:0 100px 0 100px;z-index:-1}
+.trust-grid{gap:0;background:transparent}
+.trust-card{border:0;border-radius:0;background:transparent;padding:23px 25px;box-shadow:none}
+.trust-card+ .trust-card{border-left:1px solid #d6e0d5}
+.trust-number{font-size:34px}
+.policy-note{border:0;border-left:3px solid var(--accent);border-radius:0 18px 18px 0;background:#fff;padding:19px 22px}
+.contact-numbers a{border-radius:999px;padding:13px 20px;box-shadow:0 6px 16px rgba(23,76,59,.13)}
+.enquiry{padding:65px 0 90px}
+.form{gap:15px}
+.form input,.form textarea{border:0;border-radius:18px;background:#fff;box-shadow:0 5px 22px rgba(25,57,40,.05);padding:16px 19px}
+.form input:focus,.form textarea:focus{box-shadow:0 0 0 2px #23664d30,0 5px 22px rgba(25,57,40,.05)}
+.form button{border-radius:999px}
+footer{border-radius:70px 70px 0 0;padding:48px 5% 38px}
+@media(max-width:900px){.hero{min-height:590px;border-radius:0 0 55px 55px}.products-grid{gap:16px}.product-card{border-radius:20px}}
+@media(max-width:650px){
+ .hero{min-height:560px;border-radius:0 0 38px 38px}
+ .hero:before{background:linear-gradient(100deg,rgba(9,45,33,.92),rgba(13,57,41,.66)),url('https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1200&q=85') center/cover}
+ .hero:after{width:280px;height:280px;right:-155px}
+ .hero-inner{padding:82px 6% 88px}
+ .hero h2{font-size:clamp(43px,11vw,62px);letter-spacing:-2.6px}
+ .hero p{font-size:14px;line-height:1.8}
+ main{padding-left:5%;padding-right:5%}
+ .catalog{padding-top:57px}
+ .products-grid{gap:12px}
+ .product-card{border-radius:18px}
+ .product-image{height:clamp(135px,42vw,185px)}
+ .product-info{padding:13px 13px 16px}
+ .product-info h4{font-size:13px}
+ .about{padding:38px 0;margin:35px 0}
+ .about:before{left:-8vw;right:-8vw;border-radius:0 55px 0 55px}
+ .trust-grid{grid-template-columns:1fr;gap:0}
+ .trust-card{padding:17px 5px}
+ .trust-card+.trust-card{border-left:0;border-top:1px solid #d6e0d5}
+ .trust-number{font-size:29px}
+ .policy-note{border-radius:0 15px 15px 0}
+ .form input,.form textarea{border-radius:15px}
+ footer{border-radius:38px 38px 0 0}
+}
 </style>
 </head>
 <body>
 <header class="site-header"><div class="nav"><a class="brand" href="#">SRI SRIYADEV<small>FANCY STORE</small></a><button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><nav class="navlinks" id="mainNav" aria-label="Main navigation"><a href="#shop">Shop</a><a href="#about">Our Story</a><a href="#contact">Contact</a></nav></div></header>
-<div class="hero"><div class="hero-inner"><div class="kicker">Your neighbourhood store · Nasiyanur</div><h2>Everything you need.<br>All in one place.</h2><p>Discover fancy accessories, school essentials, project kits and everyday favourites — thoughtfully brought together in one convenient local store.</p><a class="gold-btn" href="#shop">EXPLORE THE STORE&nbsp; ↓</a></div></div>
+<div class="hero"><div class="hero-inner"><div class="kicker">WELCOME TO NASIYANUR · EST. 2008</div><h2>SRI SRIYADEV<br>FANCY STORE</h2><p>18 years of trusted service, quality products and everyday essentials for students, families and our community.</p><a class="gold-btn" href="#shop">EXPLORE THE STORE&nbsp; ↓</a></div></div>
 <main>
 <section class="catalog" id="shop">
  <div class="section-head"><div><div class="kicker">THE STORE COLLECTION</div><h2>Find what you need.</h2></div><p>Browse by category or search for a product. Choose a category to see the items and their prices.</p></div>

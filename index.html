@@ -139,6 +139,8 @@ footer{padding:39px 5% 32px}
  .about:before{border-radius:0 38px 0 38px}
  .enquiry{padding:35px 0 52px}
 }
+ .category-description{margin:6px 0 0;color:#63766a;font-size:12px;line-height:1.6;letter-spacing:.1px}.category-description[hidden]{display:none}
+@media(max-width:650px){.category-description{font-size:11px;max-width:270px}}
 </style>
 </head>
 <body>
@@ -149,7 +151,7 @@ footer{padding:39px 5% 32px}
  <div class="section-head" id="categories"><div><div class="kicker">EXPLORE OUR RANGE</div><h2>Shop by category.</h2></div><p>Explore our collections, discover products and contact our team whenever you need help.</p></div>
  <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search categories or products…" autocomplete="off" aria-label="Search categories or products"></div>
  <div class="category-row" id="categoryRow" aria-label="Product categories"><button class="category-chip active" data-category="All">All items</button></div>
- <div class="products-head"><h3 id="listingTitle">Featured products</h3><span class="count" id="productCount">Loading…</span></div>
+ <div class="products-head"><div><h3 id="listingTitle">Featured products</h3><p id="categoryDescription" class="category-description" hidden></p></div><span class="count" id="productCount">Loading…</span></div>
  <div class="products-grid" id="productsGrid"><div class="no-results">Loading the store collection…</div></div>
  <div class="db-note" id="dbStatus">Connecting to store catalogue…</div>
 </section>
@@ -188,6 +190,7 @@ footer{padding:39px 5% 32px}
   const term=search.value.trim().toLowerCase();
   const filtered=products.filter(function(p){const cat=String(p.category||"Uncategorised");const categoryMatch=activeCategory==="All"||cat.toLowerCase()===activeCategory.toLowerCase();const searchMatch=!term||cat.toLowerCase().includes(term)||String(p.name||"").toLowerCase().includes(term)||String(p.description||"").toLowerCase().includes(term);return categoryMatch&&searchMatch});
   title.textContent=activeCategory==="All"?(term?"Search results":"Featured products"):activeCategory;
+  const bagCategory=activeCategory.toLowerCase()==="bag items";categoryDescription.hidden=!bagCategory;categoryDescription.textContent=bagCategory?"Handbags · Lunch Bags · School Bags · Trekking Bags · Travel Bags · Backpacks · and more.":"";
   count.textContent=filtered.length+" item"+(filtered.length===1?"":"s");
   if(!filtered.length){grid.innerHTML='<div class="no-results">No matching items found. Try another search or choose a different category.</div>';return}
   grid.innerHTML=filtered.map(function(p){const image=p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="image-placeholder">✦</div>';const price=p.price!==null&&p.price!==undefined&&p.price!==""?'<div class="price">₹'+Number(p.price).toLocaleString("en-IN")+'</div>':'<div class="price">Price on request</div>';return '<article class="product-card"><div class="product-image">'+image+'</div><div class="product-info"><div class="product-category">'+esc(p.category||"STORE ITEM")+'</div><h4>'+esc(p.name)+'</h4><p>'+esc(p.description||"Available at our store.")+'</p>'+price+'</div></article>'}).join("");

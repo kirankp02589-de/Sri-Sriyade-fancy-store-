@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Sri Sriyadev Fancy Store | Nasiyanur, Erode</title>
+<style>
+:root{--navy:#101827;--gold:#e9c878;--cream:#fffaf0;--muted:#667085}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--navy)}a{text-decoration:none;color:inherit}
+nav{position:absolute;z-index:5;top:0;left:0;width:100%;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;color:white}.logo{font-weight:900;letter-spacing:1.5px}.logo small{display:block;color:var(--gold);font-size:10px;letter-spacing:3px;margin-top:5px}.links{display:flex;gap:24px;font-size:13px}.links a:hover{color:var(--gold)}
+.hero{height:100svh;min-height:650px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#385b7c,#172b48 38%,#070d1a 78%);color:white;display:grid;place-items:center;text-align:center}.stars,.stars:before,.stars:after{position:absolute;inset:-20%;content:"";background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 55%),radial-gradient(2px 2px at 80% 70%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 35% 80%,#fff 50%,transparent 55%);background-size:320px 280px;opacity:.6;animation:drift 28s linear infinite}.stars:before{transform:scale(1.4);animation-duration:40s}.stars:after{transform:scale(.8);animation-duration:18s}@keyframes drift{to{transform:translate(4%,3%) rotate(8deg)}}
+.earth{position:absolute;width:min(85vw,850px);aspect-ratio:1;border-radius:50%;bottom:-72%;background:radial-gradient(circle at 40% 28%,#5e9ec0 0 5%,#245b80 22%,#123a5d 42%,#07172d 66%);box-shadow:0 -15px 80px #62b4e9aa,inset 0 15px 50px #9ad8ff55;animation:zoom 8s ease-in-out forwards}.earth:after{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(ellipse at 35% 38%,#70a86c 0 9%,transparent 10%),radial-gradient(ellipse at 60% 52%,#6e9a5c 0 13%,transparent 14%),radial-gradient(ellipse at 42% 68%,#7ca66b 0 7%,transparent 8%);filter:blur(8px)}@keyframes zoom{0%{transform:scale(.25) translateY(30%);opacity:.5}55%{transform:scale(1.05);opacity:1}100%{transform:scale(1.55) translateY(18%);opacity:.95}}
+.hero-content{z-index:2;padding:24px;animation:rise 1.5s 1s both}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}.eyebrow,.tag{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:bold}h1{font-size:clamp(42px,8vw,88px);line-height:.98;margin:18px 0 14px;letter-spacing:-3px}.hero p{max-width:600px;margin:0 auto 28px;color:#d9e3ef;line-height:1.7}.btn{display:inline-block;background:var(--gold);color:#171717;padding:14px 24px;border-radius:40px;font-weight:bold;font-size:13px}.scroll{position:absolute;bottom:25px;font-size:10px;letter-spacing:3px;color:#d4deea}
+section{padding:85px 7%}.tag{color:#a17a2e}.heading{font-size:clamp(31px,5vw,50px);letter-spacing:-1.5px;margin:12px 0}.lead{max-width:680px;color:var(--muted);line-height:1.8}.categories{background:var(--cream)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}.cat{background:white;border:1px solid #eee7d8;border-radius:19px;padding:24px;min-height:190px;transition:.2s}.cat:hover{transform:translateY(-5px);box-shadow:0 15px 35px #18243a12}.emoji{font-size:34px}.cat h3{margin:16px 0 7px}.cat p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.store-art{min-height:350px;border-radius:25px;background:linear-gradient(145deg,#172b48,#314d67 55%,#e0bd70);display:grid;place-items:center;padding:35px}.storefront{background:#f6e7c8;border:8px solid #fff4df;border-radius:12px;padding:24px 18px;text-align:center;box-shadow:0 22px 50px #08132366;width:min(100%,370px);position:relative}.storefront:before{content:"";position:absolute;left:-8px;right:-8px;top:-24px;height:24px;background:#c99748;border-radius:8px 8px 0 0}.storefront b{font-size:clamp(18px,3vw,27px);letter-spacing:1px}.storefront small{display:block;letter-spacing:3px;margin:7px 0 18px}.shelves{height:95px;background:repeating-linear-gradient(90deg,#b98648 0 5px,transparent 5px 35px),linear-gradient(#fff 0 28%,#b98648 28% 33%,#fff 33% 65%,#b98648 65% 70%,#fff 70%);border:5px solid #d1a66b}
+.visit{background:var(--navy);color:white;text-align:center}.visit p{color:#c9d1dc;line-height:1.8}.visit .btn{margin-top:12px}footer{padding:25px 7%;background:#080e18;color:#aab4c2;text-align:center;font-size:12px}
+@media(max-width:700px){nav{padding:18px 5%}.links{gap:12px;font-size:11px}.links a:nth-child(2){display:none}.grid{grid-template-columns:1fr 1fr}.story{grid-template-columns:1fr;gap:28px}.hero{min-height:600px}section{padding:65px 6%}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.logo{font-size:13px}.links{gap:10px}}
+
+.products-section{background:#fff}.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.product-card{border:1px solid #eee7d8;border-radius:16px;padding:18px;background:#fff}.product-card img{width:100%;height:160px;object-fit:cover;border-radius:11px;background:#f4f1e9}.product-card h3{margin:12px 0 6px}.product-card p{color:var(--muted);font-size:13px;line-height:1.5}.product-price{font-weight:800;color:#9a742c}.db-status{font-size:12px;color:var(--muted);margin-top:12px}.enquiry{background:#fffaf0}.enquiry-form{max-width:620px;display:grid;gap:12px;margin-top:25px}.enquiry-form input,.enquiry-form textarea{width:100%;padding:14px;border:1px solid #ddd4c3;border-radius:10px;font:inherit}.enquiry-form textarea{min-height:110px;resize:vertical}.enquiry-form button{border:0;cursor:pointer}.form-message{font-size:14px;min-height:20px}
+@media(max-width:700px){.products-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.products-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">SRI SRIYADEV<small>FANCY STORE</small></a><div class="links"><a href="#categories">Categories</a><a href="#products">Products</a><a href="#story">Our Story</a><a href="#enquiry">Enquire</a><a href="#visit">Visit Us</a></div></nav>
+<header class="hero"><div class="stars"></div><div class="earth"></div><div class="hero-content"><div class="eyebrow">A little universe of everything</div><h1>SRI SRIYADEV<br><span style="color:#e9c878">FANCY STORE</span></h1><p>Your neighbourhood destination for fancy items, school essentials and everyday finds.</p><a class="btn" href="#categories">EXPLORE THE STORE ↓</a></div><div class="scroll">SCROLL TO DISCOVER</div></header>
+<section class="categories" id="categories"><div class="tag">WHAT YOU'LL FIND</div><h2 class="heading">Explore our categories</h2><p class="lead">A convenient place to discover useful essentials, creative supplies and little things that make every day brighter.</p><div class="grid">
+<article class="cat"><div class="emoji">🎒</div><h3>School Supplies</h3><p>Stationery and everyday essentials for students.</p></article>
+<article class="cat"><div class="emoji">🎨</div><h3>Project Items</h3><p>Creative materials and project essentials for learning and making.</p></article>
+<article class="cat"><div class="emoji">🔌</div><h3>Sensor Kits</h3><p>Useful electronic modules and sensor kits for student projects.</p></article>
+<article class="cat"><div class="emoji">💍</div><h3>Fancy Accessories</h3><p>Accessories and small finds to add a little style.</p></article>
+<article class="cat"><div class="emoji">🎁</div><h3>Gifts</h3><p>Thoughtful picks for celebrations and special moments.</p></article>
+<article class="cat"><div class="emoji">🧸</div><h3>More Essentials</h3><p>Explore more useful and interesting products in-store.</p></article>
+</div></section>
+
+<section class="products-section" id="products"><div class="tag">FROM OUR DATABASE</div><h2 class="heading">Featured products</h2><p class="lead">Products added to our store database will appear here. Contact us for current availability and pricing.</p><div class="products-grid" id="productsGrid"><article class="product-card"><p>Loading products from our store database…</p></article></div><p class="db-status" id="dbStatus">Connecting to store database…</p></section>
+<section id="story"><div class="story"><div><div class="tag">OUR STORY</div><h2 class="heading">Rooted in Nasiyanur.<br>Here for your everyday needs.</h2><p class="lead">Sri Sriyadev Fancy Store is a neighbourhood store in Nasiyanur, Erode, bringing together fancy items, school supplies and project essentials in one convenient place.</p><p class="lead">We believe a good local store is more than shelves and products — it is a friendly place where students, families and neighbours can find what they need. Visit us and discover the range available at our store.</p></div><div class="store-art"><div class="storefront"><b>SRI SRIYADEV</b><small>FANCY STORE</small><div class="shelves"></div></div></div></div></section>
+
+<section class="enquiry" id="enquiry"><div class="tag">WE'RE HERE TO HELP</div><h2 class="heading">Send us an enquiry</h2><p class="lead">Ask about a product, project item or sensor kit. Your message will be sent to our store database.</p><form class="enquiry-form" id="enquiryForm"><input name="customer_name" type="text" placeholder="Your name" maxlength="100" required><input name="phone" type="tel" placeholder="Phone number" maxlength="25" required><input name="product_interest" type="text" placeholder="Product / item you're interested in" maxlength="150"><textarea name="message" placeholder="Write your enquiry…" maxlength="2000" required></textarea><button class="btn" type="submit">SEND ENQUIRY ↗</button><p class="form-message" id="formMessage" role="status"></p></form></section>
+<section class="visit" id="visit"><div class="tag">COME SAY HELLO</div><h2 class="heading" style="color:white">Visit our store</h2><p>Sri Sriyadev Fancy Store<br>Nasiyanur, Erode, Tamil Nadu, India</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Sri+Sriyadev+Fancy+Store+Nasiyanur+Erode" target="_blank" rel="noopener">FIND US ON MAPS ↗</a></section>
+<footer>© 2026 Sri Sriyadev Fancy Store · Nasiyanur, Erode</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+ const SUPABASE_URL="https://xeskgrseztoagyzwjfop.supabase.co";
+ const SUPABASE_PUBLISHABLE_KEY="sb_publishable_tMU-NTQpEzsPR59ifxhslA_eXKG6_aw";
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const grid=document.getElementById("productsGrid"), status=document.getElementById("dbStatus");
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ async function loadProducts(){
+  const {data,error}=await client.from("store_products").select("id,name,description,price,image_url,category").eq("is_active",true).order("created_at",{ascending:false});
+  if(error){grid.innerHTML='<article class="product-card"><p>Products will appear here once the database is configured.</p></article>';status.textContent="Database setup is pending. Run the supplied SQL setup script in Supabase.";console.error(error.message);return;}
+  if(!data?.length){grid.innerHTML='<article class="product-card"><p>No products have been added yet. Please visit or contact our store.</p></article>';}
+  else{grid.innerHTML=data.map(x=>`<article class="product-card">${x.image_url?`<img src="${esc(x.image_url)}" alt="${esc(x.name)}" loading="lazy">`:""}<div class="tag">${esc(x.category||"STORE PRODUCT")}</div><h3>${esc(x.name)}</h3><p>${esc(x.description||"")}</p>${x.price!==null?`<div class="product-price">₹${Number(x.price).toLocaleString("en-IN")}</div>`:""}</article>`).join("");}
+  status.textContent="Connected to the Sri Sriyadev Fancy Store database.";
+ }
+ document.getElementById("enquiryForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,m=document.getElementById("formMessage"),b=f.querySelector("button[type=submit]"),v=Object.fromEntries(new FormData(f).entries());b.disabled=true;b.textContent="SENDING…";m.textContent="";
+  const {error}=await client.from("customer_enquiries").insert([{customer_name:v.customer_name.trim(),phone:v.phone.trim(),product_interest:v.product_interest.trim()||null,message:v.message.trim()}]);
+  b.disabled=false;b.textContent="SEND ENQUIRY ↗";if(error){m.textContent="We couldn't send your enquiry right now. Please contact or visit our store.";console.error(error.message);}else{m.textContent="Thank you! Your enquiry has been submitted successfully.";f.reset();}
+ });
+ loadProducts();
+})();
+</script>
+</body></html>

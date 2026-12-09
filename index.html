@@ -47,7 +47,7 @@ main{max-width:1240px;margin:auto;padding:0 5%}.catalog{padding:70px 0 45px}.sec
  const grid=document.getElementById("productsGrid"),status=document.getElementById("dbStatus"),row=document.getElementById("categoryRow"),search=document.getElementById("searchInput");
  const title=document.getElementById("listingTitle"),count=document.getElementById("productCount");
  const fallbackCategories=[{name:"School Supplies",icon:"🎒"},{name:"Project Items",icon:"🎨"},{name:"Sensor Kits",icon:"🔌"},{name:"Fancy Accessories",icon:"💍"},{name:"Gifts",icon:"🎁"},{name:"More Essentials",icon:"✦"}];
- let products=[],activeCategory="All";
+ let products=[],activeCategory="All",liveSubscribed=false;
  const esc=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
  function categories(){return ["All"].concat((window.storeCategoryItems||[]).map(c=>c.name));}
  function renderCategories(){
@@ -76,7 +76,7 @@ main{max-width:1240px;margin:auto;padding:0 5%}.catalog{padding:70px 0 45px}.sec
   window.storeCategoryItems=Array.from(new Map(allCats.map(c=>[c.name.toLowerCase(),c])).values());
   renderCategories();renderProducts();
   status.textContent=products.length?"Showing live products from the store catalogue.":"No products have been added yet. Please visit the store for current items and prices.";
-  client.channel("customer-catalogue-live").on("postgres_changes",{event:"*",schema:"public",table:"store_products"},loadProducts).on("postgres_changes",{event:"*",schema:"public",table:"store_categories"},loadProducts).subscribe();
+  if(!liveSubscribed){liveSubscribed=true;client.channel("customer-catalogue-live").on("postgres_changes",{event:"*",schema:"public",table:"store_products"},loadProducts).on("postgres_changes",{event:"*",schema:"public",table:"store_categories"},loadProducts).subscribe();}
  }
  document.getElementById("enquiryForm").addEventListener("submit",async function(e){e.preventDefault();const form=e.currentTarget,button=form.querySelector("button"),message=document.getElementById("formMessage"),v=Object.fromEntries(new FormData(form).entries());button.disabled=true;button.textContent="SENDING…";const result=await client.from("customer_enquiries").insert([{customer_name:v.customer_name.trim(),phone:v.phone.trim(),product_interest:v.product_interest.trim()||null,message:v.message.trim()}]);button.disabled=false;button.textContent="SEND ENQUIRY ↗";if(result.error){message.textContent="Enquiry could not be sent right now. Please contact or visit our store.";console.error(result.error.message)}else{message.textContent="Thank you! Your enquiry has been submitted.";form.reset()}});
  function closeIntro(){document.getElementById("cinematic").classList.add("done");try{sessionStorage.setItem("sriIntroSeen","1")}catch(e){}}

@@ -90,16 +90,65 @@ footer{border-radius:70px 70px 0 0;padding:48px 5% 38px}
  .form input,.form textarea{border-radius:15px}
  footer{border-radius:38px 38px 0 0}
 }
+
+/* Premium compact hero, luminous store identity and refined layout */
+.site-header{box-shadow:0 7px 28px rgba(18,55,39,.055)}
+.nav{min-height:76px}
+.brand{font-size:18px;text-shadow:0 0 18px rgba(35,102,77,.18)}
+.navlinks{gap:25px}
+.navlinks a{font-size:12px;letter-spacing:.15px;transition:color .2s}
+.hero{min-height:430px;border-radius:0 0 58px 58px;margin-bottom:0}
+.hero:before{background:linear-gradient(100deg,rgba(8,42,31,.94),rgba(12,57,40,.78) 56%,rgba(12,48,35,.35)),url('https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1800&q=88') center/cover}
+.hero:after{width:330px;height:330px;right:9%;border-color:#ffffff30;box-shadow:0 0 0 25px #ffffff0a,0 0 0 50px #ffffff06}
+.hero-inner{padding-top:65px;padding-bottom:72px}
+.hero .kicker{font-size:9px;letter-spacing:3.1px}
+.hero h2{font-size:clamp(40px,5.5vw,68px);line-height:1.02;letter-spacing:-2.7px;margin:15px 0 14px;color:#fff;text-shadow:0 0 8px #fff9,0 0 22px #b4f2cf88,0 0 48px #68c99b70}
+.hero p{font-size:14px;max-width:510px}
+.gold-btn{min-height:47px;margin-top:22px}
+.catalog{padding-top:62px}
+.section-head{margin-bottom:22px}
+.section-head h2{font-size:clamp(29px,3.5vw,40px)}
+.search-wrap{margin:20px 0 14px}
+.products-head{margin:18px 0 14px}
+.products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.product-card{border-radius:21px;box-shadow:0 7px 25px rgba(24,55,39,.055)}
+.product-image{height:205px}
+.product-info{padding:16px 17px 19px}
+.product-info h4{font-size:14px}
+.category-chip{border-radius:999px}
+.about{margin:42px 0;padding:45px 0}
+.about:before{border-radius:0 70px 0 70px}
+.trust-card{padding:20px 22px}
+.enquiry{padding:45px 0 70px}
+footer{padding:39px 5% 32px}
+@media(max-width:900px){.products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{min-height:405px}}
+@media(max-width:650px){
+ .nav{min-height:66px}.navlinks{gap:0}
+ .hero{min-height:360px;border-radius:0 0 34px 34px}
+ .hero:before{background:linear-gradient(100deg,rgba(8,42,31,.93),rgba(12,57,40,.74)),url('https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1100&q=85') center/cover}
+ .hero:after{width:210px;height:210px;right:-115px}
+ .hero-inner{padding:56px 6% 60px}
+ .hero h2{font-size:clamp(36px,9.5vw,52px);letter-spacing:-1.9px;text-shadow:0 0 8px #fff9,0 0 19px #b4f2cf88,0 0 34px #68c99b70}
+ .hero p{font-size:13px;max-width:380px}
+ .catalog{padding-top:47px}
+ .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .product-card{border-radius:17px}
+ .product-image{height:clamp(130px,40vw,175px)}
+ .product-info{padding:12px 12px 15px}
+ .about{padding:30px 0;margin:30px 0}
+ .about:before{border-radius:0 38px 0 38px}
+ .enquiry{padding:35px 0 52px}
+}
 </style>
 </head>
 <body>
-<header class="site-header"><div class="nav"><a class="brand" href="#">SRI SRIYADEV<small>FANCY STORE</small></a><button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><nav class="navlinks" id="mainNav" aria-label="Main navigation"><a href="#shop">Shop</a><a href="#about">Our Story</a><a href="#contact">Contact</a></nav></div></header>
-<div class="hero"><div class="hero-inner"><div class="kicker">WELCOME TO NASIYANUR · EST. 2008</div><h2>SRI SRIYADEV<br>FANCY STORE</h2><p>18 years of trusted service, quality products and everyday essentials for students, families and our community.</p><a class="gold-btn" href="#shop">EXPLORE THE STORE&nbsp; ↓</a></div></div>
+<header class="site-header"><div class="nav"><a class="brand" href="#">SRI SRIYADEV<small>FANCY STORE</small></a><button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><nav class="navlinks" id="mainNav" aria-label="Main navigation"><a href="#home">Home</a><a href="#categories">Categories</a><a href="#about">About</a><a href="#contact">Ask an Enquiry</a></nav></div></header>
+<div class="hero" id="home"><div class="hero-inner"><div class="kicker">WELCOME TO NASIYANUR · EST. 2008</div><h2>SRI SRIYADEV<br>FANCY STORE</h2><p>18 years of trusted service, quality products and everyday essentials for students, families and our community.</p><a class="gold-btn" href="#shop">EXPLORE THE STORE&nbsp; ↓</a></div></div>
 <main>
 <section class="catalog" id="shop">
- <div class="section-head"><div><div class="kicker">THE STORE COLLECTION</div><h2>Find what you need.</h2></div><p>Browse by category or search for a product. Choose a category to see the items and their prices.</p></div>
+ <div class="section-head" id="categories"><div><div class="kicker">EXPLORE OUR RANGE</div><h2>Shop by category.</h2></div><p>Explore our collections, discover products and contact our team whenever you need help.</p></div>
  <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search categories or products…" autocomplete="off" aria-label="Search categories or products"></div>
- <div class="category-row" id="categoryRow"><button class="category-chip active" data-category="All">All items</button></div>
+ <div class="category-row" id="categoryRow" aria-label="Product categories"><button class="category-chip active" data-category="All">All items</button></div>
  <div class="products-head"><h3 id="listingTitle">Featured products</h3><span class="count" id="productCount">Loading…</span></div>
  <div class="products-grid" id="productsGrid"><div class="no-results">Loading the store collection…</div></div>
  <div class="db-note" id="dbStatus">Connecting to store catalogue…</div>
@@ -116,7 +165,7 @@ footer{border-radius:70px 70px 0 0;padding:48px 5% 38px}
  <div class="policy-note"><strong>Exchange Policy:</strong> Exchange requests for genuine product defects must be raised within three days of purchase. Damage caused after purchase through misuse, mishandling or accidental damage is not eligible for exchange. Please check your product at the store before leaving. Exchanges are subject to product inspection.</div>
  <div class="contact-numbers"><a href="tel:9790460526">Call: 97904 60526</a><a href="tel:7010148758">Call: 70101 48758</a></div>
 </section>
-<section class="enquiry" id="contact"><div class="kicker">WE'RE HERE TO HELP</div><h2>Ask us about a product.</h2><p>Send your enquiry and our store team can help with availability and pricing.</p>
+<section class="enquiry" id="contact"><div class="kicker">PERSONAL STORE ASSISTANCE</div><h2>Ask an Enquiry.</h2><p>Have a question about a product, availability or price? Send us a message and our team will be happy to help.</p>
 <form class="form" id="enquiryForm"><input name="customer_name" placeholder="Your name" maxlength="100" required><input name="phone" type="tel" placeholder="Phone number" maxlength="25" required><input name="product_interest" placeholder="Product / category" maxlength="150"><textarea name="message" placeholder="Your message…" maxlength="2000" required></textarea><button class="gold-btn" type="submit">SEND ENQUIRY ↗</button><div class="form-message" id="formMessage" role="status"></div></form></section>
 </main>
 <footer><div class="footer-title">Sri Sriyadev Fancy Store</div>Nasiyanur, Erode, Tamil Nadu, India<br><br>© 2026 Sri Sriyadev Fancy Store · All rights reserved</footer>
@@ -154,9 +203,8 @@ footer{border-radius:70px 70px 0 0;padding:48px 5% 38px}
   if(pr.error){products=[];status.textContent="Product catalogue database is not connected yet. Please contact the store.";grid.innerHTML='<div class="no-results">Our product catalogue is being prepared. Please contact the store for current items and prices.</div>';renderCategories();count.textContent="";console.error(pr.error.message);return}
   products=pr.data||[];
   const saved=(cr.data||[]).map(c=>({name:c.name,icon:c.icon||"✦"}));
-  const productCats=products.map(p=>String(p.category||"").trim()).filter(Boolean);
-  const allCats=[...saved,...productCats.map(name=>({name,icon:"✦"}))];
-  window.storeCategoryItems=Array.from(new Map(allCats.map(c=>[c.name.toLowerCase(),c])).values());
+  window.storeCategoryItems=Array.from(new Map(saved.map(c=>[c.name.toLowerCase(),c])).values());
+  if(activeCategory!=="All"&&!window.storeCategoryItems.some(c=>c.name.toLowerCase()===activeCategory.toLowerCase()))activeCategory="All";
   renderCategories();renderProducts();
   status.textContent=products.length?"Showing live products from the store catalogue.":"No products have been added yet. Please visit the store for current items and prices.";
   if(!liveSubscribed){liveSubscribed=true;client.channel("customer-catalogue-live").on("postgres_changes",{event:"*",schema:"public",table:"store_products"},loadProducts).on("postgres_changes",{event:"*",schema:"public",table:"store_categories"},loadProducts).subscribe();}

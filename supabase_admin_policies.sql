@@ -61,3 +61,14 @@ create policy "Store admin can delete product images" on storage.objects for del
 insert into public.store_categories(name,icon) values
  ('Kudam','🏺'),('Paai','🧺'),('Pillow','🛏️'),('Cricket Bat','🏏'),('Slippers','🩴'),('Belt','👔'),('Mirror','🪞')
 on conflict (name) do nothing;
+
+-- Enable live customer catalogue refresh when products/categories change.
+do $$
+begin
+ if not exists (select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='store_products') then
+  alter publication supabase_realtime add table public.store_products;
+ end if;
+ if not exists (select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='store_categories') then
+  alter publication supabase_realtime add table public.store_categories;
+ end if;
+end $$;

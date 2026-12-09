@@ -23,6 +23,10 @@ input,textarea,select{border:1px solid #e5ebe3;border-radius:14px;padding:14px 1
 .cat .cat-edit{color:var(--green);background:#dce9dd;border-radius:999px;padding:5px 9px}
 .notice{border:0;border-left:3px solid var(--accent);border-radius:0 14px 14px 0}
 @media(max-width:700px){.wrap{margin:18px auto}.panel{border-radius:18px;padding:18px}.top{padding:14px 5%}}
+
+.category-editor{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding:18px;border-radius:17px;background:#f5f8f3;border:1px solid #e5ece3}
+.category-editor .actions{grid-column:1/-1;margin-top:0}
+@media(max-width:700px){.category-editor{grid-template-columns:1fr}.category-editor .actions{grid-column:auto}}
 </style></head><body>
 <header class="top"><div class="brand">SRI SRIYADEV<small>STORE ADMIN</small></div><a href="/">← Customer website</a></header>
 <main class="wrap">
@@ -30,7 +34,7 @@ input,textarea,select{border:1px solid #e5ebe3;border-radius:14px;padding:14px 1
 <div class="grid"><div class="field"><label>ADMIN EMAIL</label><input id="email" type="email" autocomplete="username" placeholder="Admin email"></div><div class="field"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"></div></div><div class="actions"><button class="btn gold" id="login">SIGN IN</button><button class="btn" id="signup">CREATE ADMIN ACCOUNT</button></div><div class="msg" id="authMsg" role="status"></div></section>
 <section id="dashboard" class="hidden">
 <div class="panel"><div class="bar"><div><h1>Product manager</h1><p class="muted">Add any item you sell. Updates are saved to Supabase and appear on the customer website.</p></div><button class="btn" id="logout">LOG OUT</button></div></div>
-<div class="panel"><h2>1. Product categories</h2><p class="muted">Create your own galleries such as Kudam, Paai, Pillow, Cricket Bat, Slippers, Belt and Mirror.</p><div class="grid"><div class="field"><label>NEW CATEGORY NAME</label><input id="newCategory" maxlength="100" placeholder="e.g. Cricket Bat"></div><div class="field"><label>ICON / EMOJI (OPTIONAL)</label><input id="newCategoryIcon" maxlength="12" placeholder="e.g. 🏏"></div></div><div class="actions"><button class="btn gold" id="addCategory">ADD CATEGORY</button></div><div class="catlist" id="categoryList"></div><div class="msg" id="categoryMsg"></div></div>
+<div class="panel"><h2>1. Product categories</h2><p class="muted">Create your own galleries such as Kudam, Paai, Pillow, Cricket Bat, Slippers, Belt and Mirror.</p><div class="grid"><div class="field"><label>NEW CATEGORY NAME</label><input id="newCategory" maxlength="100" placeholder="e.g. Cricket Bat"></div><div class="field"><label>ICON / EMOJI (OPTIONAL)</label><input id="newCategoryIcon" maxlength="12" placeholder="e.g. 🏏"></div></div><div class="actions"><button class="btn gold" id="addCategory">ADD CATEGORY</button></div><div class="catlist" id="categoryList"></div><form id="categoryEditForm" class="category-editor hidden"><input type="hidden" id="editCategoryId"><div class="field"><label>EDIT CATEGORY NAME</label><input id="editCategoryName" maxlength="100" required></div><div class="field"><label>EDIT ICON / EMOJI</label><input id="editCategoryIcon" maxlength="12"></div><div class="actions"><button class="btn gold" type="submit" id="updateCategoryBtn">SAVE CATEGORY</button><button class="btn light" type="button" id="cancelCategoryEdit">CANCEL</button></div></form><div class="msg" id="categoryMsg"></div></div>
 <div class="panel"><h2 id="formTitle">2. Add a product</h2><form id="productForm"><input type="hidden" id="productId"><div class="grid">
 <div class="field"><label>PRODUCT NAME *</label><input id="name" required maxlength="150" placeholder="e.g. Plastic Water Pot"></div>
 <div class="field"><label>CATEGORY *</label><input id="category" required maxlength="100" list="categoryOptions" placeholder="Choose or type a category"><datalist id="categoryOptions"></datalist></div>
@@ -62,16 +66,8 @@ $("categoryList").addEventListener("click",async e=>{
  const edit=e.target.closest("[data-cat-edit]"),del=e.target.closest("[data-cat-delete]");
  if(edit){
   const c=categories.find(x=>String(x.id)===edit.dataset.catEdit);if(!c)return;
-  const name=prompt("Edit category name:",c.name);if(name===null)return;
-  const clean=name.trim();if(!clean){say("categoryMsg","Category name cannot be empty.");return}
-  const icon=prompt("Edit category icon / emoji:",c.icon||"✦");if(icon===null)return;
-  const update=await db.from("store_categories").update({name:clean,icon:icon.trim()||"✦"}).eq("id",c.id);
-  if(update.error){say("categoryMsg","Category update failed: "+update.error.message);return}
-  if(clean!==c.name){
-   const moved=await db.from("store_products").update({category:clean}).eq("category",c.name);
-   if(moved.error){say("categoryMsg","Category renamed, but product category labels could not all be updated: "+moved.error.message);await loadAll();return}
-  }
-  say("categoryMsg","Category updated. Customer pages will receive the change automatically.");await loadAll();return;
+  $("editCategoryId").value=c.id;$("editCategoryName").value=c.name;$("editCategoryIcon").value=c.icon||"✦";
+  $("categoryEditForm").classList.remove("hidden");$("editCategoryName").focus();return;
  }
  if(!del)return;
  const c=categories.find(x=>String(x.id)===del.dataset.catDelete);
@@ -80,6 +76,21 @@ $("categoryList").addEventListener("click",async e=>{
  say("categoryMsg",r.error?"Delete failed: "+r.error.message:"Category deleted. Customer pages will update automatically.");
  if(!r.error)loadAll();
 });
+$("categoryEditForm").addEventListener("submit",async e=>{
+ e.preventDefault();const id=$("editCategoryId").value,c=categories.find(x=>String(x.id)===id);
+ const name=$("editCategoryName").value.trim(),icon=$("editCategoryIcon").value.trim()||"✦";
+ if(!c||!name){say("categoryMsg","Enter a valid category name.");return}
+ const btn=$("updateCategoryBtn");btn.disabled=true;btn.textContent="SAVING…";
+ const update=await db.from("store_categories").update({name,icon}).eq("id",id);
+ if(update.error){btn.disabled=false;btn.textContent="SAVE CATEGORY";say("categoryMsg","Category update failed: "+update.error.message);return}
+ if(name!==c.name){
+  const moved=await db.from("store_products").update({category:name}).eq("category",c.name);
+  if(moved.error){btn.disabled=false;btn.textContent="SAVE CATEGORY";say("categoryMsg","Category renamed, but product labels could not all be updated: "+moved.error.message);await loadAll();return}
+ }
+ btn.disabled=false;btn.textContent="SAVE CATEGORY";$("categoryEditForm").classList.add("hidden");
+ say("categoryMsg","Category updated. Customer pages will receive the change automatically.");await loadAll();
+});
+$("cancelCategoryEdit").addEventListener("click",()=>$("categoryEditForm").classList.add("hidden"));
 $("imageFile").addEventListener("change",()=>{const f=$("imageFile").files[0],p=$("imagePreview");if(!f){p.style.display="none";return}if(!["image/png","image/jpeg","image/webp"].includes(f.type)){say("formMsg","Choose a PNG, JPG or WEBP image.");$("imageFile").value="";p.style.display="none";return}p.src=window.URL.createObjectURL(f);p.style.display="block"});
 $("productList").addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const p=items.find(x=>String(x.id)===edit.dataset.edit);if(!p)return;$("productId").value=p.id;$("name").value=p.name||"";$("category").value=p.category||"";$("price").value=p.price??"";$("imageUrl").value=p.image_url||"";$("description").value=p.description||"";$("active").checked=p.is_active!==false;$("imageFile").value="";$("imagePreview").style.display=p.image_url?"block":"none";$("imagePreview").src=p.image_url||"";$("formTitle").textContent="2. Edit product";$("saveBtn").textContent="UPDATE PRODUCT";window.scrollTo({top:0,behavior:"smooth"})}if(del){const p=items.find(x=>String(x.id)===del.dataset.delete);if(!p||!confirm('Permanently delete "'+p.name+'"?'))return;const r=await db.from("store_products").delete().eq("id",p.id);say("listMsg",r.error?"Delete failed: "+r.error.message:"Product deleted.");if(!r.error)loadProducts()}});
 $("productForm").addEventListener("submit",async e=>{e.preventDefault();const id=$("productId").value;const payload={name:$("name").value.trim(),category:$("category").value.trim(),description:$("description").value.trim()||null,price:$("price").value===""?null:Number($("price").value),image_url:$("imageUrl").value.trim()||null,is_active:$("active").checked};if(!payload.name||!payload.category||(!Number.isFinite(payload.price)&&payload.price!==null)){say("formMsg","Enter a valid product name, category and price.");return}const b=$("saveBtn");b.disabled=true;b.textContent="SAVING…";const file=$("imageFile").files[0];if(file){if(file.size>5*1024*1024){b.disabled=false;b.textContent=id?"UPDATE PRODUCT":"SAVE PRODUCT";say("formMsg","Image is larger than 5 MB. Choose a smaller PNG, JPG or WEBP image.");return}const ext=file.name.split(".").pop().toLowerCase(),path="products/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;const up=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});if(up.error){b.disabled=false;b.textContent=id?"UPDATE PRODUCT":"SAVE PRODUCT";const detail=up.error.message||"Unknown upload error";const hint=/bucket.*not found|not found/i.test(detail)?" Create the product-images bucket by running the full Supabase setup SQL.":/row.level|permission|policy|not allowed|unauthorized|403/i.test(detail)?" Check that the storage upload policies are installed and that you are signed in with the authorised admin account.":" Check the product-images bucket and its storage policies in Supabase.";say("formMsg","Image upload failed: "+detail+"."+hint);return}payload.image_url=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}const r=id?await db.from("store_products").update(payload).eq("id",id):await db.from("store_products").insert([payload]);b.disabled=false;b.textContent=id?"UPDATE PRODUCT":"SAVE PRODUCT";if(r.error){say("formMsg","Save failed: "+r.error.message);return}say("formMsg",id?"Product updated successfully.":"Product added successfully.");clearForm();loadProducts()});

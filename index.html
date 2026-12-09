@@ -150,7 +150,7 @@ body{background:#fffdf8;color:#32152f}.site-header{background:#fffdf8;border-bot
 </style>
 </head>
 <body>
-<header class="site-header"><div class="nav"><a class="brand logo-brand" href="#" aria-label="Sri Sriyadev Fancy Store"><img src="/ssfs-logo.webp" alt="Sri Sriyadev Fancy Store logo"></a><button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><nav class="navlinks" id="mainNav" aria-label="Main navigation"><a href="#home">Home</a><a href="#categories">Categories</a><a href="#about">About</a><a href="#contact">Ask an Enquiry</a></nav></div></header>
+<header class="site-header"><div class="nav"><a class="brand logo-brand" href="#" aria-label="Sri Sriyadev Fancy Store"><img src="/ssfs-logo.webp" alt="Sri Sriyadev Fancy Store logo"></a><button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENU ☰</button><nav class="navlinks" id="mainNav" aria-label="Main navigation"><a href="#home">Home</a><a href="#categories">Categories</a><a href="#about">About</a></nav></div></header>
 <div class="hero royal-hero" id="home"><div class="royal-frame"><span class="royal-side left">✧ ❧ ✧</span><img class="hero-logo" src="/ssfs-logo.webp" alt="Sri Sriyadev Fancy Store logo"><span class="royal-side right">✧ ❧ ✧</span><div class="royal-rule"><span>✦</span></div><div class="kicker">WELCOME TO NASIYANUR · EST. 2008</div><p>18 years of trusted service, quality products and everyday essentials for our community.</p><a class="gold-btn" href="#shop">EXPLORE THE STORE&nbsp; ↓</a></div></div>
 <main>
 <section class="catalog" id="shop">
@@ -159,7 +159,7 @@ body{background:#fffdf8;color:#32152f}.site-header{background:#fffdf8;border-bot
  <div class="category-row" id="categoryRow" aria-label="Product categories"><button class="category-chip active" data-category="All">All items</button></div>
  <div class="products-head"><div><h3 id="listingTitle">Featured products</h3><p id="categoryDescription" class="category-description" hidden></p></div><span class="count" id="productCount">Loading…</span></div>
  <div class="products-grid" id="productsGrid"><div class="no-results">Loading the store collection…</div></div>
- <div class="db-note" id="dbStatus">Connecting to store catalogue…</div><div class="db-note">Product photos are representative category images. Prices are approximate online-market estimates; final store prices may vary by brand, size and availability.</div>
+ <div class="db-note" id="dbStatus">Connecting to store catalogue…</div><div class="db-note">Our new product collection will be displayed here as soon as the store adds items.</div>
 </section>
 <section class="about" id="about">
  <div class="about-intro"><div class="kicker">TRUSTED IN NASIYANUR</div><h2>18 Years of Trust. Quality You Can Count On.</h2>
@@ -173,8 +173,7 @@ body{background:#fffdf8;color:#32152f}.site-header{background:#fffdf8;border-bot
  <div class="policy-note"><strong>Exchange Policy:</strong> Exchange requests for genuine product defects must be raised within three days of purchase. Damage caused after purchase through misuse, mishandling or accidental damage is not eligible for exchange. Please check your product at the store before leaving. Exchanges are subject to product inspection.</div>
  <div class="contact-numbers"><a href="tel:9790460526">Call: 97904 60526</a><a href="tel:7010148758">Call: 70101 48758</a></div>
 </section>
-<section class="enquiry" id="contact"><div class="kicker">PERSONAL STORE ASSISTANCE</div><h2>Ask an Enquiry.</h2><p>Have a question about a product, availability or price? Send us a message and our team will be happy to help.</p>
-<form class="form" id="enquiryForm"><input name="customer_name" placeholder="Your name" maxlength="100" required><input name="phone" type="tel" placeholder="Phone number" maxlength="25" required><input name="product_interest" placeholder="Product / category" maxlength="150"><textarea name="message" placeholder="Your message…" maxlength="2000" required></textarea><button class="gold-btn" type="submit">SEND ENQUIRY ↗</button><div class="form-message" id="formMessage" role="status"></div></form></section>
+
 </main>
 <footer><div class="footer-title">Sri Sriyadev Fancy Store</div>Nasiyanur, Erode, Tamil Nadu, India<br><br>© 2026 Sri Sriyadev Fancy Store · All rights reserved</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -218,7 +217,6 @@ body{background:#fffdf8;color:#32152f}.site-header{background:#fffdf8;border-bot
   status.textContent=products.length?"Showing live products from the store catalogue.":"No products have been added yet. Please visit the store for current items and prices.";
   if(!liveSubscribed){liveSubscribed=true;client.channel("customer-catalogue-live").on("postgres_changes",{event:"*",schema:"public",table:"store_products"},loadProducts).on("postgres_changes",{event:"*",schema:"public",table:"store_categories"},loadProducts).subscribe();}
  }
- document.getElementById("enquiryForm").addEventListener("submit",async function(e){e.preventDefault();const form=e.currentTarget,button=form.querySelector("button"),message=document.getElementById("formMessage"),v=Object.fromEntries(new FormData(form).entries());button.disabled=true;button.textContent="SENDING…";const result=await client.from("customer_enquiries").insert([{customer_name:v.customer_name.trim(),phone:v.phone.trim(),product_interest:v.product_interest.trim()||null,message:v.message.trim()}]);button.disabled=false;button.textContent="SEND ENQUIRY ↗";if(result.error){message.textContent="Enquiry could not be sent right now. Please contact or visit our store.";console.error(result.error.message)}else{message.textContent="Thank you! Your enquiry has been submitted.";form.reset()}});
  loadProducts();
 })();
 </script>

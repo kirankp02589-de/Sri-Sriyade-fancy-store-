@@ -153,7 +153,7 @@ footer{padding:39px 5% 32px}
  <div class="category-row" id="categoryRow" aria-label="Product categories"><button class="category-chip active" data-category="All">All items</button></div>
  <div class="products-head"><div><h3 id="listingTitle">Featured products</h3><p id="categoryDescription" class="category-description" hidden></p></div><span class="count" id="productCount">Loading…</span></div>
  <div class="products-grid" id="productsGrid"><div class="no-results">Loading the store collection…</div></div>
- <div class="db-note" id="dbStatus">Connecting to store catalogue…</div>
+ <div class="db-note" id="dbStatus">Connecting to store catalogue…</div><div class="db-note">Product photos are representative category images. Prices are approximate online-market estimates; final store prices may vary by brand, size and availability.</div>
 </section>
 <section class="about" id="about">
  <div class="about-intro"><div class="kicker">TRUSTED IN NASIYANUR</div><h2>18 Years of Trust. Quality You Can Count On.</h2>
@@ -193,7 +193,7 @@ footer{padding:39px 5% 32px}
   const bagCategory=activeCategory.toLowerCase()==="bag items";categoryDescription.hidden=!bagCategory;categoryDescription.textContent=bagCategory?"Handbags · Lunch Bags · School Bags · Trekking Bags · Travel Bags · Backpacks · and more.":"";
   count.textContent=filtered.length+" item"+(filtered.length===1?"":"s");
   if(!filtered.length){grid.innerHTML='<div class="no-results">No matching items found. Try another search or choose a different category.</div>';return}
-  grid.innerHTML=filtered.map(function(p){const image=p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="image-placeholder">✦</div>';const price=p.price!==null&&p.price!==undefined&&p.price!==""?'<div class="price">₹'+Number(p.price).toLocaleString("en-IN")+'</div>':'<div class="price">Price on request</div>';return '<article class="product-card"><div class="product-image">'+image+'</div><div class="product-info"><div class="product-category">'+esc(p.category||"STORE ITEM")+'</div><h4>'+esc(p.name)+'</h4><p>'+esc(p.description||"Available at our store.")+'</p>'+price+'</div></article>'}).join("");
+  grid.innerHTML=filtered.map(function(p){const image=p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="image-placeholder">✦</div>';const price=p.price!==null&&p.price!==undefined&&p.price!==""?'<div class="price">Approx. ₹'+Number(p.price).toLocaleString("en-IN")+'</div>':'<div class="price">Price on request</div>';return '<article class="product-card"><div class="product-image">'+image+'</div><div class="product-info"><div class="product-category">'+esc(p.category||"STORE ITEM")+'</div><h4>'+esc(p.name)+'</h4><p>'+esc(p.description||"Available at our store.")+'</p>'+price+'</div></article>'}).join("");
  }
  const navToggle=document.getElementById("navToggle"),mainNav=document.getElementById("mainNav");navToggle.addEventListener("click",function(){const open=mainNav.classList.toggle("open");navToggle.setAttribute("aria-expanded",String(open));navToggle.textContent=open?"CLOSE ×":"MENU ☰"});mainNav.addEventListener("click",function(e){if(e.target.closest("a")){mainNav.classList.remove("open");navToggle.setAttribute("aria-expanded","false");navToggle.textContent="MENU ☰"}});
  row.addEventListener("click",function(e){const b=e.target.closest("button[data-category]");if(!b)return;activeCategory=b.getAttribute("data-category");renderCategories();renderProducts()});
